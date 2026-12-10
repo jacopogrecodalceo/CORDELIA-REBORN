@@ -33,6 +33,20 @@ aout	*= aenv
 chnmix aout, sprintf("%s_%i", Sinstr_out, ich)
 #
 
+#define CORDELIA_JIT_TUNING_RATIO #
+/* i.e.
+gipto_diat ftgen 0, 0, 0, -2, \
+0	1		2	3	 4  ..
+7, 2/1, A4, 69, 1, 10/9, 6/5, 4/3, 3/2, 5/3, 9/5, 2/1
+*/
+ituning								i gktuning
+iscala_len							tab_i 0, ituning
+ift_off								init 4
+;itun_len				init iscala_len - 4 ; 4 is the offset to get the length from the ftgen tuning
+ktun_idx								= abs(jitter(1, gkBEATf, gkBEATf/8))
+kcordelia_tuning_ratio			tab (ktun_idx*(iscala_len+1))+ift_off, ituning
+#
+
 #define CORDELIA_SCHEDULE(instr_name) #
 	schedule $instr_name, 0, idur, idyn, ienv, icps, ich, Sinstr_out
 #

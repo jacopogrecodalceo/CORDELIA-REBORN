@@ -1,8 +1,8 @@
 from cordelia.const import FTGEN_SIZE, TALEA_RESAMPLE_LEN
 import cordelia.path 
 
-CHANNELs = 2
-CSOUND_nchnls = 2
+CHANNELs = 4
+CSOUND_nchnls = 4
 OFF_CHANNEL = 0
 
 SR = 48000
@@ -33,6 +33,7 @@ flags = [
    '--m-benchmarks=0',
    
    '-m2', # hide rtevent
+   #'-Ma', # hide rtevent
    
    f'--env:INCDIR={str(cordelia.path.csound / 'orc')}',
    f'--env:SSDIR={str(cordelia.path.instr_corpus_dir)}',

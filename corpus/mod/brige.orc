@@ -6,6 +6,9 @@ klast-vfco2 from rpr ancient cordelia wisdom
 
 ; CORDELIA INIT: p1=.95
 
+gicordelia_brighte_size init 2048
+gicordelia_brighte_ord	init 128
+
 	opcode cordelia_brighte, a, ak
 	ain, kwet xin
 
@@ -16,16 +19,14 @@ isiz -- size of lpc input frame in samples.
 iord -- linear predictor order.
 */
 
-isize		init 2048
-iord		init 128
-kprd		init isize/8
+kprd		init gicordelia_brighte_size/8
 kport   	abs jitter(1/12, 1/12, 1)
 
 /*
 from rpr ancient wisdom:
-kcfs[], krms, kerr, kf lpcanal kread, 1, ich, isize, iord, gihanning
+kcfs[], krms, kerr, kf lpcanal kread, 1, ich, gicordelia_brighte_size, iord, gihanning
 */
-kcfs[], krms, kerr, kf lpcanal ain, 1, kprd, isize, iord
+kcfs[], krms, kerr, kf lpcanal ain, 1, kprd, gicordelia_brighte_size, gicordelia_brighte_ord
 
 kf				init 0
 kf_temp		init 0
@@ -44,7 +45,7 @@ a2			vco2 4*(krms*kerr), kf_last
 asum		sum a1, a2
 aout		allpole asum*krms*kerr*(4-(kwet)), kcfs
 
-ain		delay ain, isize/sr, isize/sr
+ain		delay ain, gicordelia_brighte_size/sr, gicordelia_brighte_size/sr
 aout		= ain*(1-kwet) + aout*kwet
 
 	xout aout

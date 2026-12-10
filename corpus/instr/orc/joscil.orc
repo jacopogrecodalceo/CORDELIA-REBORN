@@ -4,68 +4,67 @@ gijoscil_dyn		init 1.5
 gijoscil_tuning 	init cent(85)
 
 	instr joscil
-	$CORDELIA_QUALITIEs
-	$CORDELIA_RELEASE
-	$CORDELIA_ENV(
-		aenv cossegr 0, .005, 1, idur/2, .5, idur/2, .35, irel, 0
-	)
+$CORDELIA_QUALITIEs
+$CORDELIA_RELEASE
+$CORDELIA_ENV(
+	aenv cossegr 0, .005, 1, idur/2, .5, idur/2, .35, irel, 0
+)
 
-	inote = 69 + 12 * log2(icps / A4)
-	; joscil-01  to 21
+inote = 69 + 12 * log2(icps / A4)
+; joscil-01  to 21
 
-	irootnote2cps = A4 * pow(2, (inote - 69) / 12)
-	iratio = icps*gijoscil_tuning / irootnote2cps
+irootnote2cps = A4 * pow(2, (inote - 69) / 12)
+iratio = icps*gijoscil_tuning / irootnote2cps
 
-	Spath sprintf "%s/joscil-%s.wav", gSjoscil_path, pad(inote, 2)
-	;prints sprintf("%s\n", Spath )
+Spath sprintf "%s/joscil-%s.wav", gSjoscil_path, pad(inote, 2)
+;prints sprintf("%s\n", Spath )
 
-	ains[] diskin Spath, iratio, random:i(0, .005)
+ains[] diskin Spath, iratio, random:i(0, .005)
+$CORDELIA_DISKIN_CHs
 
-	$CORDELIA_DISKIN_CHs
-	
-	; ADD A CODA (generally samps are short)
-	ilen init filelen(Spath)/iratio
-	acoda init 0
-	if idur >= ilen then
+; ADD A CODA (generally samps are short)
+ilen init filelen(Spath)/iratio
+acoda init 0
+if idur > ilen then
 /* 		kgrain_freq			init	8
-		kgrain_pitch		init	iratio
-		kgrain_size			init	16/ilen
-		kgrain_pointrate	linseg	1, idur, 0
-		igrain_fn			init	gihanning
-		igrain_overlaps		init	32/ilen
-		igrain_maxsize		init	ilen
-		igrain_offset		init	0
-		acoda				diskgrain Spath, 1, kgrain_freq, kgrain_pitch, kgrain_size, kgrain_pointrate, igrain_fn, igrain_overlaps, igrain_maxsize , igrain_offset
- */
+	kgrain_pitch		init	iratio
+	kgrain_size			init	16/ilen
+	kgrain_pointrate	linseg	1, idur, 0
+	igrain_fn			init	gihanning
+	igrain_overlaps		init	32/ilen
+	igrain_maxsize		init	ilen
+	igrain_offset		init	0
+	acoda				diskgrain Spath, 1, kgrain_freq, kgrain_pitch, kgrain_size, kgrain_pointrate, igrain_fn, igrain_overlaps, igrain_maxsize , igrain_offset
+*/
 
-		iolaps  	init 8
-		igr_size 	init ilen/4
-		igr_freq	init iolaps/igr_size
-		ips     	init 1/iolaps
+	iolaps  	init 8
+	igr_size 	init ilen/4
+	igr_freq	init iolaps/igr_size
+	ips     	init 1/iolaps
 
-		istr 		init 1/idur ;linseg 1/idur, idur, (1/64)/idur  ; timescale
-		ipitch 		init iratio  ; pitchscale
+	istr 		init 1/idur ;linseg 1/idur, idur, (1/64)/idur  ; timescale
+	ipitch 		init iratio  ; pitchscale
 
-		a1, a2		diskgrain Spath, 1, igr_freq*(1+oscili:k(1, gkBEATf*4)), ipitch, igr_size, -ips*istr, gihanning, iolaps
+	a1, a2		diskgrain Spath, 1, igr_freq*(1+oscili:k(1, gkBEATf*4)), ipitch, igr_size, -ips*istr, gihanning, iolaps
 
-		if ich % 2 == 0 then
-			acoda = a1
-		else
-			acoda = a2
-		endif
-		;acoda		reverb agrain/2, idur-random:i(0, .005);, ilen*4 
-		;acoda		valpass ain/2, idur-random:i(0, .005), ilen/100, idur
-		acoda		*= linseg(0, ilen-ilen/4, .35, ilen/4, 1, ilen/4, .5, idur-ilen-(ilen/4)-ilen/4, .15)
-
+	if ich % 2 == 0 then
+		acoda = a1
+	else
+		acoda = a2
 	endif
+	;acoda		reverb agrain/2, idur-random:i(0, .005);, ilen*4 
+	;acoda		valpass ain/2, idur-random:i(0, .005), ilen/100, idur
+	acoda		*= linseg(0, ilen-ilen/4, .35, ilen/4, 1, ilen/4, .5, idur-ilen-(ilen/4)-ilen/4, .15)
 
-	aout		= ain + acoda
-	aout		*= idyn
+endif
 
-	aout diode_ladder aout, limit(20$k-((1-idyn)*19.5$k)+icps*idyn, 20, 20$k), random:i(1/9, 1/3)
-	aout *= gijoscil_dyn
+aout		= ain + acoda
+aout		*= idyn
 
-	$CORDELIA_OUT
+aout diode_ladder aout, limit(20$k-((1-idyn)*19.5$k)+icps*idyn, 20, 20$k), random:i(1/9, 1/3)
+aout *= gijoscil_dyn
+
+$CORDELIA_OUT
 	endin
 
 

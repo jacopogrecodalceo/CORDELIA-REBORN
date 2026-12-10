@@ -3,6 +3,7 @@
 ;Zoom
 ;Model 12
 ;--iobufsamps=2048 --hardwarebufsamps=8192 --limiter
+;DN32-LIVE
 Bathys
 ;BT4
 oc-scarlett

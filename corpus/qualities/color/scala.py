@@ -36,7 +36,6 @@ def main(args):
 	freqs = get_frequencies(scala_path.read_text())
 	scala_freqs = expand_to_range(freqs)
 
-
 	flatten_degrees = flatten(degrees)
 	res = []
 	for degree in flatten_degrees:

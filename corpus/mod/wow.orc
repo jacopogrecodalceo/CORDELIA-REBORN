@@ -3,7 +3,7 @@
 	opcode cordelia_wow, a, ak
 	ain, kwet xin
 
-imax_del	init 3500
+idel_max		init 3500
 
 ; subtle wow/flutter LFO
 idepth1		init 3.5
@@ -14,11 +14,11 @@ idepth2		init 1.5
 irate2 		init 1/7
 amod2 		oscili idepth2+jitter(.5, 1/8, 1/32), irate2
 
-amod 		= amod1 + amod2
+amod 			= amod1 + amod2
 
-awow 		vdelay ain*kwet, 15 + amod*10, imax_del
+awow 			vdelay ain*kwet, 15 + amod*10, idel_max
 
-aout		= ain*(1-kwet)+ awow
+aout			= ain*(1-kwet)+ awow
 
 	xout aout
 	endop

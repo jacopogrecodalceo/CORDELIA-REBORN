@@ -8,7 +8,7 @@ coming from another synth icreated working on cordelia reborn
 	$CORDELIA_QUALITIEs
 	$CORDELIA_RELEASE
 	$CORDELIA_ENV(
-		aenv cossegr 0, .005, 1, idur/2, .5, idur/2, .35, irel, 0
+		aenv cossegr 0, .005, 1, idur/2, .5, (idur/2)-.005, .35, irel, 0
 	)
 
 inoi_type 	random 0, 2
@@ -22,6 +22,6 @@ aout 			sum aosc, anoi*anoi_env, avco
 aout 			*= idyn
 avib			= .5 + oscil3:a(cossegr:a(0, idur, 1, idur, random(.25, .5), irel, 0)/4, 3+random(-.005, .005))
 aout 			= aout * avib
-
+aout			*= 4
 	$CORDELIA_OUT
 	endin

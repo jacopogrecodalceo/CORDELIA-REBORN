@@ -141,6 +141,8 @@ elseif strcmp(Snote_name, "C4") == 0 then
 	imax_RR	init 4
 endif
 
+;FP_R_Eb2_0-30_RR5 NO MORE
+
 index_RR_lateral		init 1 + (floor(icps*idyn) % (imax_RR))
 
 S_RR_lateral			sprintf "RR%i", index_RR_lateral
@@ -178,23 +180,19 @@ schedule "loki_release", idur, idur, Spath_release, idyn/8, ich, Sinstr_out
 
 
 	instr loki_release
-idur 			init p3
 Spath 		init p4
-idyn			init p5
-ich			init p6
-Sinstr_out 	init p7
-
-aenv		cosseg 0, $loki_release_atk, 1, idur-$loki_release_atk*2, 1, $loki_release_atk, 0
-
 ilen 			filelen Spath
 if p3 > ilen then
 	p3 init ilen
 endif
-
+idur 			init p3
+idyn			init p5
+ich			init p6
+Sinstr_out 	init p7
+aenv		cosseg 0, $loki_release_atk, 1, idur-$loki_release_atk*2, 1, $loki_release_atk, 0
 
 ains[]	diskin Spath, 1+random:i(-.005, .005)
 	$CORDELIA_SAMP_OUT
-
 aout 		= ain*idyn
 
 	$CORDELIA_OUT

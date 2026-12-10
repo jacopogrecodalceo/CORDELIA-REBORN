@@ -3,6 +3,8 @@ _a method, a tender organic affection_
 
 _a new horizon_
 
+who's name has «heart» written all over it?
+
 ### FEATURING A BRAND NEW WRITING STYLE
 
 In ISOCORDELIA no commas, no uppercase exist.
@@ -17,9 +19,18 @@ But wait, we are missing something. `@aaron` is someone who likes to receive mor
 
 There's simply *2 kind of people*: variable and instrument. Guess what? they still have the same address. The address is `@`.
 
+## *CORDELIA* NAMING
+
+> this is not a plea for effect music. I warn you — if you are a good composer, you don't use effects.
+>
+> Louis Andriessen, The art of stealing time, pp.300
+
+that's the only quote I found to justify why i cannot call the FXs but somethng like "modifier".
+
 ## *CORDELIA*'s HOLY PRINCIPLEs
+
 - always start with a **blank empty page**
-- **each parameter** has **consequences** and **reaction** on all others 
+- **each parameter** has **consequences** and **reaction** on all others (Stockhausen speaks about parametric intermodulation — yep, just name dropped like this: mainly cross-modulation *between parameters*)
 - **change**, always change even if you are certain. *Progression*, *mouvement* is better than *static thinking*
 - play _cordelia_ as the last thing you will ever do in your life
 - Have *fun*, be *generous*

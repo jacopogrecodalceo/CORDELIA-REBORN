@@ -1,0 +1,206 @@
+aaron2013:
+   type: article
+   title: "From Sonic Pi to Overtone: Creative musical experiences with domain-specific and functional languages"
+   author: ["Aaron, Samuel", "Blackwell, Alan F."]
+   date: 2013-09
+   parent:
+      type: proceedings
+      title: Proceedings of the First ACM SIGPLAN Workshop on Functional Art, Music, Modeling & Design (FARM 2013)
+      publisher: ACM
+
+agostini2015:
+   type: article
+   title: A Max library for musical notation and computer-aided composition
+   author: ["Agostini, Andrea", "Ghisi, Daniele"]
+   date: 2015
+   parent:
+      type: periodical
+      title: Computer Music Journal
+      volume: 39
+      issue: 2
+
+assayag1999:
+   type: article
+   title: "Computer-assisted composition at IRCAM: From PatchWork to OpenMusic"
+   author: ["Assayag, Gérard", "Rueda, Camilo", "Laurson, Mikael", "Agon, Carlos", "Delerue, Olivier"]
+   date: 1999
+   parent:
+      type: periodical
+      title: Computer Music Journal
+      volume: 23
+      issue: 3
+
+blackwell2005:
+   type: article
+   title: The programming language as a musical instrument
+   author: ["Blackwell, Alan", "Collins, Nick"]
+   date: 2005-06
+   parent:
+      type: proceedings
+      title: Proceedings of the 17th Annual Workshop of the Psychology of Programming Interest Group (PPIG 2005)
+
+blackwell2022:
+   type: book
+   title: "Live coding: A user's manual"
+   author: ["Blackwell, Alan F.", "Cocker, Emma", "Cox, Geoff", "McLean, Alex", "Magnusson, Thor"]
+   date: 2022
+   publisher: MIT Press
+
+emmerson2007:
+   type: book
+   title: Living electronic music
+   author: "Emmerson, Simon"
+   date: 2007
+   publisher: Ashgate
+
+forment2023:
+   type: article
+   title: "Sardine: A modular Python live coding environment"
+   author: ["Forment, Raphaël", "Armitage, Jack"]
+   date: 2023-04
+   parent:
+      type: proceedings
+      title: Proceedings of the International Conference on Live Coding (ICLC 2023)
+
+guest2005:
+   type: book
+   title: "Labanotation: The system of analyzing and recording movement"
+   author: "Guest, Ann Hutchinson"
+   date: 2005
+   edition: 4
+   publisher: Routledge
+
+koenig1970:
+   type: report
+   title: Electronic Music Reports 3
+   author: "Koenig, Gottfried Michael"
+   date: 1970
+   publisher: Institute of Sonology, Utrecht University
+
+lehmann2012:
+   type: book
+   title: La révolution digitale dans la musique
+   author: "Lehmann, Harry"
+   date: 2012
+   publisher: Allia
+
+magnusson2009:
+   type: article
+   title: "Of epistemic tools: Musical instruments as cognitive extensions"
+   author: "Magnusson, Thor"
+   date: 2009
+   parent:
+      type: periodical
+      title: Organised Sound
+      volume: 14
+      issue: 2
+
+magnusson2011:
+   type: article
+   title: "Algorithms as scores: Coding live music"
+   author: "Magnusson, Thor"
+   date: 2011
+   parent:
+      type: periodical
+      title: Leonardo Music Journal
+      volume: 21
+
+magnusson2019:
+   type: book
+   title: "Sonic writing: Technologies of material, symbolic, and signal inscriptions"
+   author: "Magnusson, Thor"
+   date: 2019
+   publisher: Bloomsbury
+
+mclean2010:
+   type: article
+   title: Tidal – Pattern language for the live coding of music
+   author: ["McLean, Alex", "Wiggins, Geraint"]
+   date: 2010-07
+   parent:
+      type: proceedings
+      title: Proceedings of the 7th Sound and Music Computing Conference (SMC 2010)
+
+partch1974:
+   type: book
+   title: Genesis of a music
+   author: "Partch, Harry"
+   date: 1974
+   edition: 2
+   publisher: Da Capo Press
+
+schnell2002:
+   type: article
+   title: "Introducing composed instruments: Technical and musicological implications"
+   author: ["Schnell, Norbert", "Battier, Marc"]
+   date: 2002-05
+   parent:
+      type: proceedings
+      title: Proceedings of the International Conference on New Interfaces for Musical Expression (NIME 2002)
+
+sicchio2014:
+   type: article
+   title: "Hacking choreography: Dance and live coding"
+   author: "Sicchio, Kate"
+   date: 2014
+   parent:
+      type: periodical
+      title: Computer Music Journal
+      volume: 38
+      issue: 1
+
+simondon2005:
+   type: book
+   title: L'individuation à la lumière des notions de forme et d'information
+   author: "Simondon, Gilbert"
+   date: 2005
+   publisher: Jérôme Millon
+
+stiegler2018:
+   type: book
+   title: "La technique et le temps: 1. La faute d'Épiméthée, 2. La désorientation, 3. Le temps du cinéma et la question du mal-être"
+   author: "Stiegler, Bernard"
+   date: 2018
+   publisher: Fayard
+
+toplap2004:
+   type: report
+   title: Manifesto draft
+   author: TOPLAP
+   date: 2004
+   url: https://toplap.org
+
+tremblay2022:
+   type: article
+   title: "Enabling programmatic data mining as musicking: The Fluid Corpus Manipulation toolkit"
+   author: ["Tremblay, Pierre Alexandre", "Roma, Gerard", "Green, Owen"]
+   date: 2022
+   parent:
+      type: periodical
+      title: Computer Music Journal
+      volume: 45
+      issue: 2
+   page-range: 9-23
+   serial-number:
+      doi: 10.1162/comj_a_00600
+
+verrando2012:
+   type: book
+   title: "La nuova liuteria: Orchestrazione, grammatica, estetica"
+   author: "Verrando, Giovanni"
+   date: 2012
+   publisher: Edizioni Suvini Zerboni
+
+verrando2021:
+   type: chapter
+   title: Composing the instruments
+   author: "Verrando, Giovanni"
+   date: 2021
+   parent:
+      type: anthology
+      title: "Musical performance in context: Festschrift for the 30th anniversary of the Sibelius Academy's Doctoral School"
+      publisher: Sibelius Academy, Uniarts Helsinki
+      parent:
+         type: book
+         title: DocMus Research Publications
+         volume: 17

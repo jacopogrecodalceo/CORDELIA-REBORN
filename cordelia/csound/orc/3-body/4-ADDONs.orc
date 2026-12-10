@@ -12,6 +12,11 @@ aph		= aph_init
 	;alwayson("clock_sender")
 
 
+/* 	instr CONTROLLER
+gkDYN = port:k(ctrl7:k(8, 25, 0, 1), .05)
+	printk2 gkDYN
+	endin
+	alwayson("CONTROLLER") */
 /* 	massign 0, nstrnum("midi_input")
 
 	instr midi_input

@@ -70,16 +70,12 @@ aout *= aenv
 
 KSMPS = cs.ksmps()
 SR = cs.sr()
-QUERY_SLEEP_TIME = 1/64
 result = cs.compileOrc(orc)
 if result != 0:
 	raise ValueError("ERROR in compiling the orchestra")
 
 cs.start()
-
-pt = ctcsound.CsoundPerformanceThread(cs.csound())
-pt.play()
-time.sleep(0.125)
+# no CsoundPerformanceThread / pt.play() — performKsmps() in scheduler_fn IS the performance now
 
 def euclidean(pulses, steps):
 	talea = []
@@ -93,8 +89,6 @@ def euclidean(pulses, steps):
 				talea.append(0)
 	return talea
 
-
-# Now create your Csound instance and use it
 
 @dataclass
 class Phase:
@@ -131,8 +125,8 @@ class Staff:
 		result = self._colores_count
 		self._colores_count += 1
 		return result
-		
-	def send_event(self):	
+
+	def send_event(self):
 		onset = 0
 		dur = 1/12
 		pitch = self.colores[self.colores_count % len(self.colores)]
@@ -140,15 +134,14 @@ class Staff:
 		if self.channel == 0:
 			for ch in range(1, CHANNELs + 1):
 				print(score)
-				pt.scoreEvent(0, "i", score + [ch])
+				cs.scoreEvent("i", score + [ch])
 		else:
-			#score_string = ' '.join(map(str, scores + [self.channel]))
-			pt.scoreEvent(0, "i", score + [self.channel])
+			cs.scoreEvent("i", score + [self.channel])
 
 	def schedule(self, phase: Phase):
 		self.phase.last = (phase.last*self.dur)%1
 		self.phase.main = (phase.main*self.dur)%1
-		for p in staff.phases:
+		for p in self.phases:
 			# normal crossing
 			if self.phase.last < p <= self.phase.main:
 				self.send_event()
@@ -164,20 +157,6 @@ staves_lock = threading.Lock()
 staves = [
 	Staff("tinyosc", euclidean(8, 8), [origin, origin*3/2], 64),
 ]
-""" staves = [
-	Staff("tinyosc", euclidean(5, 8), [origin, origin*3/2], 32),
-	Staff("tinyosc", euclidean(6, 8), [origin/3, origin/2, origin*5/2], 48),
-] """
-""" staves = [
-	Staff(10, euclidean(8, 8), [origin, origin*3/2], 8),
-	Staff(10, euclidean(8, 8), [origin/3, origin/2, origin*5/2], 6),
-] """
-""" staves = [
-	Staff(10, euclidean(5, 8), [origin, origin*3/2], 4),
-	Staff(10, euclidean(5, 8), [origin*3/2, origin*3], 4+1/8),
-	Staff(10, euclidean(5, 8), [origin*6/5, origin*7/8], 4+1/16),
-	Staff(10, euclidean(5, 8), [origin*9/8, origin*4/3], 4+1/24),
-] """
 
 # Initialize runtime state
 for staff in staves:
@@ -199,28 +178,35 @@ def remove_staff(index):
 		if 0 <= index < len(staves):
 				del staves[index]
 
+running = threading.Event()
+running.set()
+
 def scheduler_fn():
 	phase = Phase()
-	while True:
+	while running.is_set():
 		phase.main, _ = cs.controlChannel("main_phase")
 
-		for staff in staves:
-			staff.schedule(phase)
-   
+		with staves_lock:
+			for staff in staves:
+				staff.schedule(phase)
+
 		phase.last = phase.main
-		time.sleep(QUERY_SLEEP_TIME)
-		
-# Start scheduler
+
+		finished = cs.performKsmps()
+		if finished:
+			break
+
+# Start scheduler — this thread now drives Csound's audio performance directly
 sched_thread = threading.Thread(target=scheduler_fn, daemon=True)
 sched_thread.start()
 
 class LiveCodingREPL(code.InteractiveConsole):
 	"""Custom REPL with direct access to staves and live coding environment"""
-	
+
 	def __init__(self, locals):
 		super().__init__(locals)
 		self.locals = locals
-	
+
 	def runsource(self, source, filename="<input>", symbol="single"):
 		"""Execute code and handle exceptions gracefully"""
 		try:
@@ -228,7 +214,7 @@ class LiveCodingREPL(code.InteractiveConsole):
 				# Check if it's a complete statement
 				if code is None:
 					return True
-				
+
 				# Execute in our namespace
 				exec(code, self.locals)
 				return False
@@ -249,7 +235,6 @@ repl_locals = {
 	'add_staff': add_staff,
 	'remove_staff': remove_staff,
 	'cs': cs,
-	'pt': pt,
 	'threading': threading,
 	'time': time,
 	# Add any other functions/variables you need
@@ -259,11 +244,10 @@ print("\n=== Live Coding REPL Active ===")
 print("You have direct access to:")
 print("  - staves (list of Staff objects)")
 print("  - cs (Csound instance)")
-print("  - pt (PerformanceThread)")
-print("  - euclidean(), update_staff_pattern(), add_staff(), remove_staff()")
+print("  - euclidean(), add_staff(), remove_staff()")
 print("\nExamples:")
 print("  >>> staves[0].colores = [880]")
-print("  >>> staves.append(Staff(1, euclidean(5,8), [660], 2.0))")
+print("  >>> staves.append(Staff('tinyosc', euclidean(5,8), [660], 2.0))")
 print("  >>> staves[1].dur = 3.0")
 print("  >>> staves[0].talea = euclidean(7,12)")
 print("  >>> print(f'Active voices: {len(staves)}')")
@@ -276,6 +260,8 @@ repl.interact(banner="")
 print("\nStopping performance...")
 
 # Clean shutdown
-pt.stop()
-pt.join()
+running.clear()
+sched_thread.join()
 cs.stop()
+cs.cleanup()
+cs.reset()
