@@ -7,6 +7,10 @@
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/flower.orc"
    },
+   "yin": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/yin.orc"
+   },
    "tief": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/tief.orc"
@@ -22,6 +26,10 @@
    "sis": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/sis.orc"
+   },
+   "repuckc": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/repuckc.orc"
    },
    "acid_ladder": {
       "kind": "orc",
@@ -127,6 +135,10 @@
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/ariel_rawer.orc"
    },
+   "adam": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/adam.orc"
+   },
    "acid_czres": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/acid_czres.orc"
@@ -183,6 +195,10 @@
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/fairest2.orc"
    },
+   "pure2": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/pure2.orc"
+   },
    "knee": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/knee.orc"
@@ -199,6 +215,10 @@
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/sueno_raw.orc"
    },
+   "flut": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/flut.orc"
+   },
    "tigre1": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/tigre1.orc"
@@ -214,6 +234,10 @@
    "sueno": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/sueno.orc"
+   },
+   "ytie": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/ytie.orc"
    },
    "solar2": {
       "kind": "orc",
@@ -263,9 +287,21 @@
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/luneperc.orc"
    },
+   "pure": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/pure.orc"
+   },
    "srapa": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/srapa.orc"
+   },
+   "violin": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/violin.orc"
+   },
+   "viola": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/viola.orc"
    },
    "tiefl": {
       "kind": "orc",
@@ -279,9 +315,21 @@
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/sunday.orc"
    },
+   "marimba": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/marimba.orc"
+   },
+   "fourteen": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/fourteen.orc"
+   },
    "aaron": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/aaron.orc"
+   },
+   "xylo": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/xylo.orc"
    },
    "joscils": {
       "kind": "orc",
@@ -428,6 +476,46 @@
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/sonvs/dirty.wav",
       "template_stem": "_saka2",
       "pitch": "30.88955825495703066962960292585194110870361328125",
+      "channels": 1,
+      "sr": 48000
+   },
+   "pizza_t": {
+      "kind": "wav",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/sonvs/pizza.wav",
+      "template_stem": "_t",
+      "pitch": "47.711189478878765157787711359560489654541015625",
+      "channels": 1,
+      "sr": 48000
+   },
+   "pizza": {
+      "kind": "wav",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/sonvs/pizza.wav",
+      "template_stem": "_",
+      "pitch": "47.711189478878765157787711359560489654541015625",
+      "channels": 1,
+      "sr": 48000
+   },
+   "pizza_bb": {
+      "kind": "wav",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/sonvs/pizza.wav",
+      "template_stem": "_bb",
+      "pitch": "47.711189478878765157787711359560489654541015625",
+      "channels": 1,
+      "sr": 48000
+   },
+   "pizza_saka": {
+      "kind": "wav",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/sonvs/pizza.wav",
+      "template_stem": "_saka",
+      "pitch": "47.711189478878765157787711359560489654541015625",
+      "channels": 1,
+      "sr": 48000
+   },
+   "pizza_saka2": {
+      "kind": "wav",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/sonvs/pizza.wav",
+      "template_stem": "_saka2",
+      "pitch": "47.711189478878765157787711359560489654541015625",
       "channels": 1,
       "sr": 48000
    },

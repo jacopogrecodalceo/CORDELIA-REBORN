@@ -95,7 +95,7 @@ SKIP_I:
 	xtratim irel
 
 	itie, itiestatus	tie_status
-	igl		= min(.06, idur/3) ; slide time, set to idur for full-length glissandi
+	igl		= (itiestatus == 1 ? idur : min(.06, idur/3)) ; slide time: a glissando lasts as long as it's written
 
 	if itiestatus == -1 || itiestatus == 0 then
 		adyn_line	init idyn
