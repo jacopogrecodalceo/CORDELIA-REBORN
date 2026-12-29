@@ -12,7 +12,9 @@
 tigoto SKIP_I
 	iatk		= .01 + .05 * (1 - idyn) ^ 2 * random:i(.8, 1.2)
 	irel		= .06 + .15 * idyn * random:i(.8, 1.2)
-	aenv		cossegr 0, iatk, 1, irel, 0
+	$CORDELIA_ENV(
+		aenv		cossegr 0, iatk, 1, irel, 0
+	)	
 	; filter envelope: opens fast, settles to a third, closes with the note
 	kfenv		cossegr 0, iatk, 1, .3 + .5 * (1 - idyn), .35, irel, 0
 	idet		random .023, .05		; semitones
@@ -40,9 +42,9 @@ SKIP_I:
 	kc			= kcps_line * kdrift
 	asig		vco2 1, kc, itie
 	asig		+= vco2(1, kc * semitone(idet), itie)
-	asig		*= 1/8
+	asig		*= 1/2
 
-	kcut		= limit(cpsoct(kfenv * ifenv + 4 + octcps(kcps_line) * .5), 20, 18000)
+	kcut		= limit(cpsoct(kfenv * ifenv + 4 + octcps(kcps_line) * .5), 20, 17500)
 	asig		zdf_2pole asig, kcut, 1, 0, itie
 
 	aout		= asig * aenv * adyn_line * 1.25

@@ -7,7 +7,7 @@ from cordelia.models.csound import CsoundUdo
 from cordelia.models.types import QualityStage, Status
 from cordelia.models.nodes import QUALITIEs
 
-from cordelia.const import JINJA_SONVS_TEMPLATE_ENV
+from cordelia.const import JINJA_SONVS_TEMPLATE_ENV, JINJA_HEADER_SONVS
 
 from cordelia.registry import orc_queue, tracker
 from cordelia.registry import registry_quality
@@ -27,8 +27,7 @@ def emit_instr_name(instrument):
 			instr_orc = Path(path).read_text()
 		case 'wav':
 			template_stem_name = instr_data['template_stem']
-			header_template = JINJA_SONVS_TEMPLATE_ENV.get_template(f'__header.j2')
-			instr_orc = header_template.render(
+			instr_orc = JINJA_HEADER_SONVS.render(
 				instrument=instrument,
 				data=instr_data
 			)

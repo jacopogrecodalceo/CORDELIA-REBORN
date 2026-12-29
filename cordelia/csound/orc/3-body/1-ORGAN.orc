@@ -19,9 +19,10 @@ gkdiv		init 64 ;max division of main tempo for heart and lungs
 
 ;	HEART
 ;	tempo for heart
-gkpulse 	init 60
-gkBEATf		init i(gkpulse) / 60
-gkBEATs		init 1 / (i(gkpulse) / 60)
+giPULSE_AT_INIT init 60
+gkpulse 		init giPULSE_AT_INIT
+gkBEATf		init giPULSE_AT_INIT / 60
+gkBEATs		init 1 / (giPULSE_AT_INIT / 60)
 
 	instr heart
 
@@ -113,7 +114,7 @@ klast	= kph
 	alwayson("heartbeat_print_control")
 
 	instr heartbeat_print
-gipulse = i(gkpulse)
+gipulse_AT_INIT = i(gkpulse)
 gibeats = i(gkBEATs)
 gibeatms = i(gkBEATms)
 gibeatf = i(gkBEATf)
@@ -122,7 +123,7 @@ prints("heartbeat 🦄 ")
 prints("· ")
 prints("%04i ", gibeatn)
 prints("· ")
-prints("BPM: %.02f", gipulse)
+prints("BPM: %.02f", gipulse_AT_INIT)
 prints("· ")
 prints("BEATS: %.02fs", gibeats)
 prints("· ")
@@ -146,3 +147,119 @@ prints "Serial port opened\n"
 	endin
 	schedule "cordelia_serial_handler", 0, -1
  */
+
+/*
+;	LINK
+;	heart is master, Link follows gkpulse
+gilinkpeer		link_create giPULSE_AT_INIT
+gilinkquant		init 4 ; beats per bar, same as Ableton's quantum
+gilinklat		init 0 ; Cordelia output latency in sec, measure and set
+
+	instr link
+
+link_enable gilinkpeer, 1
+
+kph		chnget "heart"
+klbeat, klphase, kltime		link_beat_get gilinkpeer, gilinkquant
+
+kpulse	= gkpulse
+
+if kpulse >= 10 then
+
+	if timeinstk() == 1 || changed2(kpulse) == 1 then
+		link_tempo_set gilinkpeer, kpulse
+		kheart	= (gkBEATc + kph) * gkdiv		;heart position in beats
+		link_beat_force gilinkpeer, kheart, kltime + gilinklat, gilinkquant
+		;printks "link 🔗 · BPM: %.02f · peers: %i\n", 0, kpulse, link_peers(gilinkpeer)
+	endif
+
+	ktempo link_tempo_get gilinkpeer
+	if abs(ktempo - kpulse) > 1/8 then
+		link_tempo_set gilinkpeer, kpulse
+	endif
+
+endif
+
+	endin
+	alwayson("link")
+
+*/
+
+;	LINK
+;	heart is master, Link follows gkpulse
+gilinkpeer		link_create giPULSE_AT_INIT
+gilinkquant		init 4 ; beats per bar, same as Ableton's quantum
+gilinklat		init 0 ; Cordelia output latency in sec, measure and set
+
+	instr link
+
+link_enable gilinkpeer, 1
+
+kph		chnget "heart"
+klbeat, klphase, kltime		link_beat_get gilinkpeer, gilinkquant
+
+kpulse	= gkpulse
+
+;	heart runs on the audio card's clock, Link on the computer's clock: they drift apart.
+;	So Link is compared with heart all the time and moved back onto it.
+ksum	init 0
+kcnt	init 0
+kfar	init 0
+ktog	init 0
+ktset	init i(gkpulse)
+kzero	init 0
+
+if kpulse >= 10 then
+
+	;	link_tempo_set ignores a value equal to its last one: 1e-9 on / off, so a tempo changed by another peer is put back
+	ktempo link_tempo_get gilinkpeer
+	if abs(ktempo - kpulse) > .0001 * kpulse then
+		ktog	= 1 - ktog
+		ktset	= kpulse + ktog * 1e-9
+		link_tempo_set gilinkpeer, ktset
+	endif
+
+	;	heart minus Link, in beats, within half a bar
+	kheart	= (gkBEATc + kph) * gkdiv		;heart position in beats
+	kerr	= kheart - (klbeat + gilinklat * kpulse / 60)
+	kerr	= kerr - gilinkquant * round(kerr / gilinkquant)
+
+	kfar	= (abs(kerr) > .25 ? kfar + 1 : 0)
+	ksum	+= kerr
+	kcnt	+= 1
+
+	kforce	= 0
+	kcorr	= 0
+	if timeinstk() == 1 || kfar > .25 * kr then
+		;	start, or far away for 1/4 s (joined another session, wifi lost): align at once
+		kforce	= 1
+		kcorr	= kerr
+	elseif kcnt >= 4 * kr then
+		;	every 4 s: the average error (one reading jitters by the audio buffer), corrected above 1/2 ms
+		kcorr	= ksum / kcnt
+		kforce	= (abs(kcorr) * 60 / kpulse > .0005 && kfar == 0 ? 1 : 0)
+		ksum	= 0
+		kcnt	= 0
+	endif
+
+	if kforce == 1 then
+		;	link_beat_force applies the beat of its PREVIOUS call (bug in the opcode): so always beat 0,
+		;	at the time of heart's last bar line
+		kbar	= (klbeat + kcorr) / gilinkquant
+		kbar	= (kbar - floor(kbar)) * gilinkquant
+		kzero	= kltime - kbar * 60 / kpulse
+		link_beat_force gilinkpeer, 0, kzero, gilinkquant
+		ksum	= 0
+		kcnt	= 0
+		kfar	= 0
+	endif
+
+else
+	ksum	= 0
+	kcnt	= 0
+	kfar	= 0
+endif
+
+	endin
+	alwayson("link")
+

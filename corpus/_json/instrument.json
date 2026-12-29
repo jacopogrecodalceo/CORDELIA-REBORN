@@ -119,6 +119,10 @@
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/harps_ph.orc"
    },
+   "guitar": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/guitar.orc"
+   },
    "acid_crush": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/acid_crush.orc"
@@ -206,6 +210,10 @@
    "lydr": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/lydr.orc"
+   },
+   "guitar2": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/guitar2.orc"
    },
    "anal": {
       "kind": "orc",
@@ -314,6 +322,10 @@
    "sunday": {
       "kind": "orc",
       "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/sunday.orc"
+   },
+   "poli2": {
+      "kind": "orc",
+      "path": "/Users/j/Documents/PROJECTs/CORDELIA-REBORN/corpus/instr/orc/poli2.orc"
    },
    "marimba": {
       "kind": "orc",

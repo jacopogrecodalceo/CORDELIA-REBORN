@@ -52,5 +52,8 @@ JINJA_SONVS_TEMPLATE_ENV = Environment(
 	lstrip_blocks=True,
 )
 
+JINJA_HEADER_SONVS = JINJA_SONVS_TEMPLATE_ENV.get_template(f'__header.j2')
+
+
 def csound_comment_line(string):
 	return f'\n; ' + string + '·'*128

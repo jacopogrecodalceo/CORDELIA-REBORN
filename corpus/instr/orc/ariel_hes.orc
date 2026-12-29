@@ -3,6 +3,7 @@
 	instr ariel_hes
 	$CORDELIA_QUALITIEs
 
+
 	itie, itiestatus	tie_status			; -1 alone, 0 first, 1 middle, 2 last
 
 	; once per gesture (a note alone, or the first of a tie): kept through the tie
@@ -22,7 +23,9 @@
 	; ONE envelope for the whole gesture: not re-initialised on tied notes, so it goes on
 	tigoto SKIP_ENV
 	if itiestatus == -1 then
-		aenv	cossegr 0, iatk, 1, idur - iatk, isus, irel, 0
+		$CORDELIA_ENV(
+			aenv	cossegr 0, iatk, 1, idur - iatk, isus, irel, 0
+		)
 	else
 		aenv	cossegr 0, iatk, 1, irel, 0	; up, held until the gesture really ends, released
 	endif

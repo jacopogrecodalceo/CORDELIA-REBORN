@@ -1,12 +1,12 @@
 from cordelia.const import FTGEN_SIZE, TALEA_RESAMPLE_LEN
 import cordelia.path 
 
-CHANNELs = 4
-CSOUND_nchnls = 4
+CHANNELs = 2
+CSOUND_nchnls = 2
 OFF_CHANNEL = 0
 
 SR = 48000
-KSMPS = 64
+KSMPS = 128
 CONTROL_CHANNELs = []
 
 if CHANNELs == 4:
@@ -20,6 +20,11 @@ flags = [
    f'--sample-rate={SR}',
    f'--ksmps={KSMPS}',
    '--format=24bit',
+
+   '--sample-accurate',
+   
+   '-b=256',
+   '-B=1024',
 
    '--0dbfs=1',
 

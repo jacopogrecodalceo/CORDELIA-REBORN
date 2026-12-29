@@ -1,0 +1,13 @@
+
+
+
+
+
+@pulse 110
+
+
+@luneperc.am(4+osc{1 1/8} giasquare).flan3(1/48+oscjit(1/48 1/32)).push(6).am(3 giasquare)·2·hz .125 .15 .5 .75 .33 .125 .25 .25 .95·dur*1/24 1/32^3
+
+
+@burd.flan3(1/32+oscjit(1/48 1/32)).am(3 giasquare)·2·edo31 e 1 2 3 4·f>pppp in 128
+

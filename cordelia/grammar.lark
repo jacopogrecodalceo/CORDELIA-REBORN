@@ -12,7 +12,7 @@ NUMBER: /-?\d+\/\d+|-?\d*\.\d+|-?\d+/
 NOTE: /[a-g](is|es)?(s|f)?(?:\.+|'+)?/
 ALEA: /\d+\?/
 DEGREE: /\d+(M|m|d|a)/
-REPEAT: /\^\d+/
+REPEAT: /\^\d+/ | /!\d+/
 
 _NL:    NEWLINE
 _DELIM: "·" | "|"
